@@ -30,13 +30,14 @@ export type Props = {
   showPageRange?: boolean
   onResultChange?: (result: Result) => void // eslint-disable-line no-unused-vars
   limit?: number
+  sort?: string
   populatedDocs?: ArchiveBlockProps['populatedDocs']
   populatedDocsTotal?: ArchiveBlockProps['populatedDocsTotal']
   categories?: ArchiveBlockProps['categories']
 }
 
 export const CollectionArchive: React.FC<Props> = props => {
-  const { categoryFilters, sort } = useFilter()
+  const { categoryFilters, sort: contextSort } = useFilter()
 
   const {
     className,
@@ -44,9 +45,11 @@ export const CollectionArchive: React.FC<Props> = props => {
     showPageRange,
     onResultChange,
     limit = 10,
+    sort: sortProp,
     populatedDocs,
     populatedDocsTotal,
   } = props
+  const sort = sortProp || contextSort
 
   const [results, setResults] = useState<Result>({
     totalDocs: typeof populatedDocsTotal === 'number' ? populatedDocsTotal : 0,
